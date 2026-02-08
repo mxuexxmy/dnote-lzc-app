@@ -1,0 +1,46 @@
+lzc-sdk-version: "0.1"
+name: Dnote
+package: xyz.mxue.dnote
+version: 0.0.1
+description: Dnote 是一个简单的命令行笔记本程序员。
+homepage: https://github.com/dnote/dnote
+author: dnote
+application:
+  subdomain: dnote
+  background_task: true
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  public_path:
+    - /
+  routes:
+    - /=http://dnote.xyz.mxue.dnote.lzcapp:3000/
+services:
+  postgres:
+    image: registry.lazycat.cloud/mxuexxmy/library/postgres:19876ff34d43a32b
+    environment:
+      - POSTGRES_USER=dnote
+      - POSTGRES_PASSWORD=dnote
+      - POSTGRES_DB=dnote
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data
+  dnote:
+    image: registry.lazycat.cloud/mxuexxmy/dnote/dnote:f21babe971b69a27
+    environment:
+      - GO_ENV=PRODUCTION
+      - DBSkipSSL=true
+      - DBHost=postgres
+      - DBPort=5432
+      - DBName=dnote
+      - DBUser=dnote
+      - DBPassword=dnote
+      - WebURL=https://dnote.${LAZYCAT_BOX_DOMAIN}
+      - OnPremises=true
+      - SmtpHost=null
+      - SmtpPort=null
+      - SmtpUsername=null
+      - SmtpPassword=null
+      - DisableRegistration=false
+    depends_on:
+      - postgres

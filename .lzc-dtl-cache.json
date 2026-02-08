@@ -1,0 +1,42 @@
+{
+  "name": "Dnote",
+  "package": "xyz.mxue.dnote",
+  "description": "Dnote 是一个简单的命令行笔记本程序员。",
+  "homepage": "https://github.com/dnote/dnote",
+  "author": "dnote",
+  "app_features": [
+    "background_task",
+    "public_path"
+  ],
+  "subdomain": "dnote",
+  "version": "0.0.1",
+  "public_paths": [
+    "/"
+  ],
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "dnote_3000_3000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_postgres_14-alpine": {
+    "originalImage": "postgres:14-alpine",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/postgres:19876ff34d43a32b",
+    "timestamp": "2025-04-06T02:10:59.386Z"
+  },
+  "postgres_volume_/var/lib/postgresql/data_action": "emptyDir",
+  "postgres_volume_/var/lib/postgresql/data_location": "app_data",
+  "image_dnote_dnote_latest": {
+    "originalImage": "dnote/dnote:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/dnote/dnote:f21babe971b69a27",
+    "timestamp": "2025-04-06T02:11:24.378Z"
+  }
+}
